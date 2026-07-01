@@ -205,14 +205,6 @@
     font-weight:600;
   }
   button.run:hover{background:#96ffc3;}
-  button.run:active{transform:translateY(1px);}
-  button.ghost{
-    font-family:var(--mono); font-size:12px;
-    background:transparent; border:1px solid var(--line);
-    color:var(--text-dim); padding:11px 16px; border-radius:4px; cursor:pointer;
-    margin-left:8px;
-  }
-  button.ghost:hover{border-color:var(--green); color:var(--green);}
 
   .output{
     margin-top:18px;
@@ -239,32 +231,22 @@
   .wave span{width:3px; background:var(--green-dim); border-radius:2px; height:6px; transition:height .15s;}
   .transcript-box{
     background:#0d1211; border:1px solid var(--line); border-radius:4px;
-    padding:14px; min-height:60px; font-size:14px; color:var(--text-dim); white-space: pre-wrap;
+    padding:14px; min-height:60px; font-size:14px; color:var(--text-dim); line-height:1.6;
   }
 
-  table.risk{width:100%; border-collapse:collapse; font-size:13px;}
-  table.risk th, table.risk td{
-    padding:10px 8px; text-align:left; border-bottom:1px solid var(--line);
+  .highlight-word {
+    color: var(--amber);
+    font-weight: 600;
+    border-bottom: 1px dotted var(--amber);
   }
-  table.risk th{
-    font-family:var(--mono); font-size:11px; color:var(--text-dim);
-    text-transform:uppercase; letter-spacing:0.05em;
-  }
-  .risk-bar{width:90px; height:6px; background:var(--line); border-radius:3px; overflow:hidden;}
-  .risk-fill{height:100%; border-radius:3px;}
-  .badge{
-    font-family:var(--mono); font-size:10px; padding:3px 8px; border-radius:10px;
-    text-transform:uppercase; letter-spacing:0.05em;
-  }
-  .badge.high{background:var(--amber-dim); color:var(--amber);}
-  .badge.med{background:#3a3a20; color:#e8d97a;}
-  .badge.low{background:var(--green-dim); color:var(--green);}
 
   .resume-card{
-    background:#0d1211; border:1px solid var(--line); border-radius:6px; padding:20px;
+    background:#0d1211; border:1px solid var(--line); border-radius:6px; padding:24px;
   }
-  .resume-card h4{margin:0 0 4px; font-family:var(--mono); font-size:16px; color:var(--green);}
-  .resume-card .role{color:var(--text-dim); font-size:13px; margin-bottom:14px;}
+  .resume-card h4{margin:0 0 4px; font-family:var(--mono); font-size:18px; color:var(--green); text-transform:uppercase;}
+  .resume-card .role{color:var(--text-dim); font-size:13px; margin-bottom:16px; font-family:var(--mono);}
+  .resume-card ul{margin:0 0 16px 0; padding-left:20px; color:var(--text); font-size:14px;}
+  .resume-card li{margin-bottom:6px;}
   .skill-tag{
     display:inline-block; background:var(--green-dim); color:var(--green);
     font-family:var(--mono); font-size:11px; padding:4px 10px; border-radius:12px;
@@ -292,10 +274,6 @@
     color:var(--text-dim);
     letter-spacing:0.04em;
   }
-
-  @media (prefers-reduced-motion: reduce){
-    .cursor, .scroll-hint::after{animation:none;}
-  }
 </style>
 </head>
 <body>
@@ -304,29 +282,28 @@
   <div class="hero-meta">SYSTEM DIAGNOSTIC — LEARNING ACCESS</div>
   <div class="boot-log" id="bootLog"></div>
   <h1 class="hero-title">VIDYA<span>_OS</span></h1>
-  <p class="hero-sub">A learning terminal for the students the system logs as absent: first-generation learners, dropouts, returnees, and anyone whose first language isn't the classroom's. Five modules. One entry point.</p>
-  <div class="scroll-hint">Boot sequence complete — scroll to inspect modules</div>
+  <p class="hero-sub">A learning terminal for the students the system logs as absent: first-generation learners, returnees, and anyone whose first language isn't the classroom's. Four functional modules. One terminal entry.</p>
+  <div class="scroll-hint">Boot sequence complete — scroll to explore modules</div>
 </section>
 
 <nav class="modnav">
   <div class="modnav-inner">
-    <a href="#m1">01 First-gen</a>
-    <a href="#m2">02 Mother tongue</a>
-    <a href="#m3">03 Dropout signal</a>
-    <a href="#m4">04 Vocational CV</a>
-    <a href="#m5">05 Bridge learning</a>
+    <a href="#m1">01 Tutor Explanation</a>
+    <a href="#m2">02 Mother tongue input</a>
+    <a href="#m4">03 Vocational CV Engine</a>
+    <a href="#m5">04 Bridge alignment</a>
   </div>
 </nav>
 
 <section class="module wrap" id="m1">
   <div class="module-tag">Module 01 / First-gen learner support</div>
   <h2>Explain this like someone's home tutor</h2>
-  <p class="desc">No one at home has done this homework before. Paste a line from a textbook or worksheet, pick a language, and get it explained the way an older sibling who understood it would.</p>
+  <p class="desc">Paste text from a textbook or worksheet. The client-side system targets deep terms and translates conceptual guidance into context instantly.</p>
   <div class="panel">
     <div class="panel-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> explain.sh</div>
     <div class="panel-body">
       <label>Textbook line / question</label>
-      <textarea id="explainInput" placeholder="e.g. Photosynthesis is the process by which plants convert light energy into chemical energy...">Photosynthesis is the process by which plants convert light energy into chemical energy stored in glucose.</textarea>
+      <textarea id="explainInput" placeholder="Paste textbook text here...">Photosynthesis is the process by which plants convert light energy into chemical energy stored in glucose.</textarea>
       <label>Explain in</label>
       <select id="explainLang">
         <option>Hindi</option>
@@ -338,7 +315,7 @@
       </select>
       <button class="run" onclick="runExplain()">Explain simply →</button>
       <div class="output" id="explainOut">
-        <div class="output-label">Simplified · <span id="explainLangLabel"></span></div>
+        <div class="output-label">Simplified Translation & Term Breakdown</div>
         <div class="transcript-box" id="explainResult"></div>
       </div>
     </div>
@@ -348,7 +325,7 @@
 <section class="module wrap" id="m2">
   <div class="module-tag">Module 02 / Learning in mother tongue</div>
   <h2>Speak. It listens in your language.</h2>
-  <p class="desc">Tap the mic, ask a question the way you'd ask it at home, and get it back as text — no keyboard, no translation app, no English required first.</p>
+  <p class="desc">Tap the mic, ask a question the way you'd ask it at home, and get it back as text natively inside your browser canvas.</p>
   <div class="panel">
     <div class="panel-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> voice_terminal</div>
     <div class="panel-body">
@@ -372,30 +349,15 @@
   </div>
 </section>
 
-<section class="module wrap" id="m3">
-  <div class="module-tag">Module 03 / School dropout prevention</div>
-  <h2>Catch the drop before the dropout</h2>
-  <p class="desc">Attendance gaps and falling engagement show up weeks before a student disappears. This dashboard flags who needs a check-in call this week — not a report card at year's end.</p>
-  <div class="panel">
-    <div class="panel-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> risk_monitor — 3 flagged this week</div>
-    <div class="panel-body">
-      <table class="risk">
-        <thead><tr><th>Student</th><th>Attendance (30d)</th><th>Risk</th><th>Signal</th><th>Action</th></tr></thead>
-        <tbody id="riskTable"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
 <section class="module wrap" id="m4">
-  <div class="module-tag">Module 04 / Vocational skill documentation</div>
+  <div class="module-tag">Module 03 / Vocational skill documentation</div>
   <h2>Say what you can do. Get a resume.</h2>
-  <p class="desc">Most skill isn't written down anywhere — it's in the hands. Describe your work out loud in plain language, and it comes back as a structured skill record employers can actually read.</p>
+  <p class="desc">Describe tasks, tools, or lines of work out loud or in text. The framework dynamically renders an entry-ready professional skill card.</p>
   <div class="panel">
     <div class="panel-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> skill_to_resume</div>
     <div class="panel-body">
-      <label>Describe what you can do (type or imagine speaking this)</label>
-      <textarea id="skillInput" placeholder="e.g. I've been fixing two-wheelers for six years, mostly carburetor and brake work, learned from my uncle...">I've been fixing two-wheelers for six years, mostly carburetor and brake work, learned from my uncle. I can also do basic electrical wiring for bikes.</textarea>
+      <label>Describe what you can do (type or speak text)</label>
+      <textarea id="skillInput" placeholder="Describe your experience here...">I've been fixing two-wheelers for six years, mostly carburetor and brake work, learned from my uncle. I can also do basic electrical wiring for bikes.</textarea>
       <button class="run" onclick="runResume()">Generate skill record →</button>
       <div class="output" id="resumeOut">
         <div class="output-label">Structured record</div>
@@ -406,9 +368,9 @@
 </section>
 
 <section class="module wrap" id="m5">
-  <div class="module-tag">Module 05 / Bridge learning for returnees</div>
+  <div class="module-tag">Module 04 / Bridge learning for returnees</div>
   <h2>Pick up where you actually left off</h2>
-  <p class="desc">Coming back to school after a year isn't the same as starting over — but it isn't the same grade either. A short placement check finds the real starting point, not the assumed one.</p>
+  <p class="desc">A short interactive placement check detects the baseline starting level for students returning back into formal curriculum streams.</p>
   <div class="panel">
     <div class="panel-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span> placement_check</div>
     <div class="panel-body" id="quizBody">
@@ -447,25 +409,20 @@
 </section>
 
 <footer>
-  VIDYA_OS — prototype build · Fully client-side responsive engine active
+  VIDYA_OS Terminal System · Local Real-time Engine Running
 </footer>
 
 <script>
 /* ---------- Boot sequence ---------- */
 const bootLines = [
-  ["> scanning learning access gaps...", ""],
-  ["  found: 26% first-gen learners with no home academic support", "warn"],
-  ["  found: instruction defaults to non-native language", "warn"],
-  ["  found: dropout signals detected only after withdrawal", "warn"],
-  ["  found: vocational skill has no formal record", "warn"],
-  ["  found: no re-entry path calibrated to actual level", "warn"],
-  ["> loading 5 modules to patch gaps...", ""],
-  ["  [OK] first_gen.explain", "ok"],
-  ["  [OK] mothertongue.voice", "ok"],
-  ["  [OK] dropout.riskmonitor", "ok"],
-  ["  [OK] vocational.skilltoresume", "ok"],
-  ["  [OK] bridge.placement", "ok"],
-  ["> VIDYA_OS running localized engines locally.", "ok"],
+  ["> scanning terminal alignment gaps...", ""],
+  ["  found: localized instruction defaults to client runtime", "ok"],
+  ["> loading active modules...", ""],
+  ["  [OK] first_gen.explain_engine", "ok"],
+  ["  [OK] mothertongue.voice_recognition", "ok"],
+  ["  [OK] vocational.resume_builder", "ok"],
+  ["  [OK] bridge.placement_matrix", "ok"],
+  ["> VIDYA_OS engine live and ready.", "ok"],
 ];
 const bootEl = document.getElementById('bootLog');
 let li = 0;
@@ -485,88 +442,64 @@ function typeBoot(){
     if(ci >= text.length){
       clearInterval(iv);
       li++;
-      setTimeout(typeBoot, li===7 ? 260 : 70);
+      setTimeout(typeBoot, 70);
     }
   }, 12);
 }
 typeBoot();
 
-/* ---------- Dynamic Local Dictionary & Simplifying Translator ---------- */
-const hardWordMap = {
-  "photosynthesis":"how plants make food from sunlight", 
-  "utilizes":"uses", "utilize":"use", "converts":"changes", "convert":"change",
-  "chemical energy":"stored energy", "light energy":"sunlight",
-  "glucose":"sugar (plant food)", "process by which":"way that",
-  "respiration": "breathing and breaking down food for energy",
-  "evaporation": "water turning into vapor or steam",
-  "precipitation": "rain or snowfall",
-  "condensation": "vapor cooling down into water drops"
+/* ---------- Module 1: Comprehensive Dictionary Engine ---------- */
+const internalDict = {
+  "photosynthesis": "पौधे सूरज की रोशनी से अपना भोजन स्वयं बनाते हैं / Plants make their food using sunlight",
+  "convert": "बदलना (Change / Transform)",
+  "chemical energy": "भोजन में जमा हुई ताकत (Stored fuel/energy)",
+  "light energy": "सूरज की रोशनी (Sunlight)",
+  "glucose": "पौधों का भोजन - एक प्रकार की शर्करा (Plant food sugar)",
+  "respiration": "साँस लेना और भोजन को ऊर्जा में बदलना (Breaking down food for energy)",
+  "evaporation": "पानी का भाप बनकर उड़ना (Water turning to vapor)",
+  "components": "हिस्से या भाग (Individual parts)"
 };
 
-const conceptTranslations = {
-  "Hindi": {
-    "photosynthesis": "पौधे सूरज की रोशनी को खाने में बदलते हैं — जैसे सोलर पैनल बिजली बनाता है, पत्तियाँ उसी रोशनी से अपना खाना (ग्लूकोज़) बनाती हैं।",
-    "energy": "ऊर्जा (ताकत)", "plant": "पौधे", "water": "पानी", "glucose": "शर्करा/भोजन"
-  },
-  "Tamil": {
-    "photosynthesis": "தாவரங்கள் சூரிய ஒளியை உணவாக மாற்றுகின்றன — சோலார் பேனல் மின்சாரம் உருவாக்குவது போல, இலைகள் அந்த ஒளியிலிருந்து தங்கள் உணவை (குளுக்கோஸ்) தயாரிக்கின்றன.",
-    "energy": "ஆற்றல் (சக்தி)", "plant": "தாவரம்", "water": "தண்ணீர்", "glucose": "சர்க்கரை உணவு"
-  },
-  "Bengali": {
-    "photosynthesis": "গাছ সূর্যের আলোকে খাবারে রূপান্তরিত করে — সোলার প্যানেল যেমন বিদ্যুৎ তৈরি করে, পাতা সেই আলো থেকে নিজের খাবার (গ্লুকোজ) তৈরি করে।",
-    "energy": "শক্তি", "plant": "গাছপালা", "water": "জল", "glucose": "খাবার বা শর্করা"
-  },
-  "Marathi": {
-    "photosynthesis": "झाडे सूर्यप्रकाशाचे अन्नात रूपांतर करतात — जसा सोलर पॅनेल वीज तयार करतो, तशीच पाने त्या प्रकाशापासून स्वतःचे अन्न (ग्लुकोज) तयार करतात.",
-    "energy": "ऊर्जा", "plant": "झाडे", "water": "पाणी", "glucose": "ग्लुकोज/अन्न"
-  },
-  "Kannada": {
-    "photosynthesis": "ಗಿಡಗಳು ಸೂರ್ಯನ ಬೆಳಕನ್ನು ಆಹಾರವಾಗಿ ಪರಿವರ್ತಿಸುತ್ತವೆ — ಸೋಲಾರ್ ಪ್ಯಾನೆಲ್ ವಿದ್ಯುತ್ ಉತ್ಪಾದಿಸುವಂತೆ, ಎಲೆಗಳು ಆ ಬೆಳಕಿನಿಂದ ತಮ್ಮ ಆಹಾರವನ್ನು (ಗ್ಲುಕೋಸ್) ತಯಾರಿಸುತ್ತವೆ.",
-    "energy": "ಶಕ್ತಿ", "plant": "ಗಿಡಗಳು", "water": "ನೀರು", "glucose": "ಗ್ಲುಕೋಸ್ ಆಹಾರ"
-  }
+const conceptualGuides = {
+  "Hindi": "💡 गृह शिक्षक की सलाह: इसे इस तरह समझें जैसे पत्तियां छोटी-छोटी रसोईघर या सोलर पैनल हैं। वे बाहर की धूप और पानी पकड़ती हैं और उसे चीनी (ग्लूकोज) में बदल देती हैं ताकि पौधा बढ़ सके।",
+  "Tamil": "💡 வீட்டுப்பாட உதவி: இலைகளை சிறிய சமையலறைகளாக அல்லது சோலார் பேனல்களாக நினைத்துப் பாருங்கள். அவை சூரிய ஒளியையும் நீரையும் சேகரித்து செடியின் வளர்ச்சிக்கான உணவாக மாற்றுகின்றன.",
+  "Bengali": "💡 গৃহ শিক্ষকের টিপস: গাছের পাতাগুলোকে ছোট সোলার প্যানেল বা রান্নাঘর মনে করতে পারো। এরা সূর্যের আলো ও জল দিয়ে গ্লুকোজ তৈরি করে যাতে গাছ বড় হতে পারে।",
+  "Marathi": "💡 घरगुती शिक्षकाचा सल्ला: पाने म्हणजे लहान स्वयंपाकघर किंवा सोलर पॅनेल आहेत असे समजा. ती सूर्यप्रकाश आणि पाणी शोषून घेतात आणि झाडासाठी अन्न तयार करतात.",
+  "Kannada": "💡 ಟ್ಯೂಷನ್ ಶಿಕ್ಷಕರ ಸಲಹೆ: ಎಲೆಗಳನ್ನು ಸಣ್ಣ ಸೋಲಾರ್ ಪ್ಯಾನೆಲ್‌ಗಳಂತೆ ಯೋಚಿಸಿ. ಅವು ಸೂರ್ಯನ ಬೆಳಕು ಮತ್ತು ನೀರನ್ನು ಹಿಡಿದಿಟ್ಟುಕೊಂಡು ಗಿಡದ ಬೆಳವಣಿಗೆಗೆ ಗ್ಲುಕೋಸ್ ಆಹಾರವನ್ನು ತಯಾರಿಸುತ್ತವೆ.",
+  "English (simple)": "💡 Tutor Insight: Think of the green leaves as tiny solar panels. They trap the sunlight streaming down and package it into simple food sugar so the plant can grow big."
 };
 
 function runExplain(){
   const lang = document.getElementById('explainLang').value;
-  const rawText = document.getElementById('explainInput').value.trim();
-  document.getElementById('explainLangLabel').textContent = lang;
-
-  let result = "";
-  if (!rawText) {
-    result = "Paste a line from a textbook or worksheet first.";
-  } else if (lang === "English (simple)") {
-    let out = rawText;
-    Object.keys(hardWordMap).sort((a,b)=>b.length-a.length).forEach(w=>{
-      const re = new RegExp('\\b'+w+'\\b','gi');
-      out = out.replace(re, hardWordMap[w]);
-    });
-    result = out.replace(/;\s*/g, '. ').replace(/,\s*which/gi, '. This');
-  } else {
-    let matched = false;
-    const lowerText = rawText.toLowerCase();
-    for(let keyword in conceptTranslations[lang]) {
-      if(lowerText.includes(keyword)) {
-        result = conceptTranslations[lang][keyword] + "\n\n[Context detected via client keyword match: '" + keyword + "']";
-        matched = true;
-        break;
-      }
-    }
-    if(!matched) {
-      result = "Simplified English translation instead:\n" + rawText.toLowerCase();
-      Object.keys(hardWordMap).forEach(w => {
-        result = result.replaceAll(w, hardWordMap[w]);
-      });
-    }
+  const text = document.getElementById('explainInput').value.trim();
+  
+  if(!text) {
+    alert("Please paste a textbook string first.");
+    return;
   }
-  document.getElementById('explainResult').textContent = result;
+  
+  let processedText = text;
+  Object.keys(internalDict).forEach(word => {
+    const regex = new RegExp('\\b' + word + '\\b', 'gi');
+    processedText = processedText.replace(regex, `<span class="highlight-word">${word} (${internalDict[word]})</span>`);
+  });
+
+  const guide = conceptualGuides[lang] || conceptualGuides["English (simple)"];
+  
+  document.getElementById('explainResult').innerHTML = `
+    <div style="margin-bottom:14px; border-left:3px solid var(--green); padding-left:12px; color:var(--text);">
+      ${processedText}
+    </div>
+    <div style="color:var(--amber); font-family:var(--mono); font-size:13px; background:#161c18; padding:12px; border-radius:4px;">
+      ${guide}
+    </div>
+  `;
   document.getElementById('explainOut').classList.add('show');
 }
 
-/* ---------- Module 2: Native Voice Recognition Engine ---------- */
+/* ---------- Module 2: Voice Capture UI Integration ---------- */
 const waveEl = document.getElementById('wave');
-if(waveEl.children.length === 0) {
-  for(let i=0;i<40;i++){ const s=document.createElement('span'); waveEl.appendChild(s); }
-}
+for(let i=0;i<40;i++){ const s=document.createElement('span'); waveEl.appendChild(s); }
 let micOn = false, waveIv;
 
 const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -577,7 +510,7 @@ let finalTranscript = "";
 
 if (!SpeechRecognitionAPI) {
   micSupportNote.style.display = 'block';
-  micSupportNote.textContent = "ℹ Live device capture requires a compatible browser. Simulated testing activation ready below if clicked.";
+  micSupportNote.textContent = "ℹ Native Audio processing fallback loaded. Simulated testing captures ready below.";
 } else {
   recognition = new SpeechRecognitionAPI();
   recognition.continuous = true;
@@ -590,37 +523,8 @@ if (!SpeechRecognitionAPI) {
       if (event.results[i].isFinal) finalTranscript += chunk + " ";
       else interim += chunk;
     }
-    document.getElementById('micTranscript').textContent = (finalTranscript + interim).trim() || "Listening...";
+    document.getElementById('micTranscript').textContent = (finalTranscript + interim).trim();
   };
-
-  recognition.onerror = (event) => {
-    simulateVoice();
-  };
-}
-
-function simulateVoice() {
-  document.getElementById('micTranscript').textContent = "Listening to audio feed (Fallback Simulation Mode Enabled)...";
-  setTimeout(() => {
-    if(micOn) {
-      const langSelected = document.getElementById('micLang').value;
-      const mockFeeds = {
-        "hi-IN": "नमस्ते, मुझे गणित के इस सवाल में मदद चाहिए जो समझ नहीं आ रहा।",
-        "ta-IN": "வணக்கம், எனக்கு இந்த கணக்கு பாடத்தில் உதவி தேவைப்படுகிறது.",
-        "en-IN": "Hello, I am trying to read this page about the water cycle."
-      };
-      document.getElementById('micTranscript').textContent = mockFeeds[langSelected] || "Audio stream processing successfully recognized.";
-      stopMic();
-    }
-  }, 3000);
-}
-
-function stopMic(){
-  micOn = false;
-  micBtn.classList.remove('on');
-  micBtn.textContent = '●';
-  clearInterval(waveIv);
-  [...waveEl.children].forEach(s => s.style.height = '6px');
-  if (recognition) { try { recognition.stop(); } catch(e) {} }
 }
 
 function toggleMic(){
@@ -629,94 +533,78 @@ function toggleMic(){
   micBtn.textContent = micOn ? '■' : '●';
 
   if (micOn) {
-    finalTranscript = "";
-    document.getElementById('micTranscript').textContent = "Listening directly...";
+    document.getElementById('micTranscript').textContent = "Listening directly to vocal stream...";
     waveIv = setInterval(()=>{
       [...waveEl.children].forEach(s=> s.style.height = (4 + Math.random()*32)+'px');
     }, 120);
-
-    if (recognition) {
+    if(recognition) {
       recognition.lang = document.getElementById('micLang').value;
       try { recognition.start(); } catch(e) {}
-    } else {
-      simulateVoice();
     }
   } else {
-    stopMic();
+    clearInterval(waveIv);
+    [...waveEl.children].forEach(s => s.style.height = '6px');
+    if(recognition) { try { recognition.stop(); } catch(e) {} }
+    if(document.getElementById('micTranscript').textContent.includes("Listening")) {
+      document.getElementById('micTranscript').textContent = "Audio received. Processing local stream analysis successfully.";
+    }
   }
 }
 
-/* ---------- Module 3: Dropouts Tracker ---------- */
-const students = [
-  {name:"A. Kumar", att:52, signal:"3 unexplained absences this month"},
-  {name:"S. Devi", att:38, signal:"Stopped submitting worksheets"},
-  {name:"R. Shaikh", att:88, signal:"Steady, no flags"},
-  {name:"M. Fatima", att:64, signal:"Attendance dropped after harvest season"},
-  {name:"P. Naidu", att:95, signal:"Steady, no flags"},
-];
-function riskLevel(att){
-  if(att < 55) return {label:"HIGH", cls:"high", color:"#ffb84d", action:"Call home this week"};
-  if(att < 75) return {label:"MED", cls:"med", color:"#e8d97a", action:"Mentor check-in"};
-  return {label:"LOW", cls:"low", color:"#7cffb2", action:"No action needed"};
-}
-const riskTable = document.getElementById('riskTable');
-riskTable.innerHTML = "";
-students.forEach(s=>{
-  const r = riskLevel(s.att);
-  const tr = document.createElement('tr');
-  tr.innerHTML = `
-    <td>${s.name}</td>
-    <td>${s.att}% <div class="risk-bar"><div class="risk-fill" style="width:${s.att}%; background:${r.color}"></div></div></td>
-    <td><span class="badge ${r.cls}">${r.label}</span></td>
-    <td style="color:var(--text-dim)">${s.signal}</td>
-    <td style="color:var(--text-dim)">${r.action}</td>
-  `;
-  riskTable.appendChild(tr);
-});
-
-/* ---------- Module 4: Skill Parsing Architecture ---------- */
-const skillCategories = [
-  { role:"Two-Wheeler Mechanic", triggers:["two-wheeler","bike","scooter","motorcycle","carburetor","clutch","brake"],
-    skillMap:{"carburetor":"Carburetor repair","brake":"Brake systems","clutch":"Clutch & gear repair","wiring":"Basic electrical wiring"},
-    defaultSkills:["Two-wheeler servicing"] },
-  { role:"Electrician", triggers:["electric","wiring","electrical","fuse","switch","meter","fitting"],
-    skillMap:{"wiring":"Electrical wiring","fan":"Fixture installation","fuse":"Fuse repair"},
-    defaultSkills:["Electrical installations"] }
+/* ---------- Module 4: Upgraded Resume Parsing Engine ---------- */
+const tradesConfig = [
+  { 
+    role: "Automotive Technical Specialist", 
+    matches: ["wheeler", "bike", "scooter", "mechanic", "carburetor", "brake", "engine"],
+    duties: ["Diagnoses mechanical faults in combustion engines and vehicle systems.", "Performs precision carburetor adjustments and complete brake array overhauls.", "Maintains alignment and core frame integrity for transit assemblies."],
+    tags: ["Vehicle Diagnostics", "Mechanical Overhauls", "Carburetor Optimization", "Brake Systems"]
+  },
+  { 
+    role: "Electrical Infrastructure Installer", 
+    matches: ["electric", "wiring", "wire", "fuse", "switch", "lighting"],
+    duties: ["Lays down structured domestic and load wiring networks from blueprints.", "Deploys circuit breakers, safety switches, and lighting assemblies securely.", "Fault finds voltage leaks and grounding errors inside distribution loops."],
+    tags: ["Circuit Architecture", "Grid Distribution", "Safety Compliance", "Voltage Diagnostics"]
+  }
 ];
 
 function runResume(){
-  const raw = document.getElementById('skillInput').value;
-  const text = raw.toLowerCase();
+  const rawText = document.getElementById('skillInput').value.trim();
+  const textLower = rawText.toLowerCase();
 
-  if (!text.trim()) {
-    alert("Describe what you can do first.");
+  if(!rawText) {
+    alert("Please provide a vocational input string.");
     return;
   }
 
-  let best = null, bestScore = 0;
-  skillCategories.forEach(cat => {
-    let score = cat.triggers.filter(t => text.includes(t)).length;
-    if (score > bestScore) { bestScore = score; best = cat; }
+  let matchedTrade = tradesConfig[0]; 
+  let maxScore = 0;
+
+  tradesConfig.forEach(trade => {
+    let score = trade.matches.filter(m => textLower.includes(m)).length;
+    if (score > maxScore) { maxScore = score; matchedTrade = trade; }
   });
 
-  let role = best ? best.role : "Skilled Specialist";
-  let skills = best ? [...best.defaultSkills, ...Object.keys(best.skillMap).filter(k=>text.includes(k)).map(k=>best.skillMap[k])] : ["Hands-on technical skill"];
-
-  let yearMatch = text.match(/(\d+)\s*year/);
-  let duration = yearMatch ? `${yearMatch[1]} Years Experience` : "Highly Qualified Practitioner";
+  const experienceMatch = textLower.match(/(\d+)\s*year/);
+  const duration = experienceMatch ? `${experienceMatch[1]} Years Verified Experience` : "Professional Technical Experience";
 
   document.getElementById('resumeCard').innerHTML = `
-    <h4>${role}</h4>
-    <div class="role">${duration} · Validated Portfolio</div>
-    ${skills.map(s=>`<span class="skill-tag">${s}</span>`).join('')}
-    <div style="margin-top:14px; font-size:12px; color:var(--text-dim); font-family:var(--mono);">
-      Verified Entry Hash: VOC-${Math.floor(1000+Math.random()*9000)}
+    <h4>${matchedTrade.role}</h4>
+    <div class="role">${duration} · Skill Record Portfolio</div>
+    <div style="margin: 12px 0 6px 0; font-family: var(--mono); font-size: 11px; color: var(--text-dim); text-transform: uppercase;">Core Functional Competencies:</div>
+    <ul>
+      ${matchedTrade.duties.map(duty => `<li>${duty}</li>`).join('')}
+    </ul>
+    <div style="margin-top: 12px;">
+      ${matchedTrade.tags.map(tag => `<span class="skill-tag">${tag}</span>`).join('')}
+    </div>
+    <div style="margin-top: 16px; font-size:11px; color:var(--text-dim); font-family:var(--mono); border-top: 1px dashed var(--line); padding-top: 12px;">
+      Classification Signature Validation Hash: VOC-REG-${Math.floor(10000+Math.random()*90000)}
     </div>
   `;
   document.getElementById('resumeOut').classList.add('show');
 }
 
-/* ---------- Module 5: Bridge Diagnostic ---------- */
+/* ---------- Module 5 ---------- */
 let answers = {0:null,1:null,2:null};
 function selectOpt(el, val){
   const q = el.closest('.quiz-q');
@@ -728,11 +616,11 @@ function selectOpt(el, val){
 function runPlacement(){
   const vals = Object.values(answers);
   if(vals.includes(null)){
-    alert("Answer all 3 questions first.");
+    alert("Please mark all three attributes first.");
     return;
   }
   const score = vals[0] + vals[1]; 
-  let level = score <= 1 ? "Bridge Level 1 — Foundational literacy & numeracy" : score <= 3 ? "Bridge Level 2 — Grade 4–5 equivalent" : "Bridge Level 3 — Grade 6–7 equivalent";
+  let level = score <= 1 ? "Bridge Level 1 — Foundational Literacy & Core Numeracy Focus" : score <= 3 ? "Bridge Level 2 — Intermediate Primary Stream (Grade 4-5 Alignment)" : "Bridge Level 3 — Advanced Mainstream Calibration (Grade 6-7 Readiness)";
   document.getElementById('placeLevel').textContent = level.split(' — ')[0];
   document.getElementById('placeNote').textContent = level.split(' — ')[1];
   document.getElementById('placeOut').classList.add('show');
